@@ -1,14 +1,53 @@
+# circulo.py
+
 class Circulo:
-    def __init__(self, raio):
-        self.raio = raio
+    PI = 3.141592653589793  # valor mais preciso de π
 
-    def calcular_area(self):
-        return 3.14 * (self.raio ** 2)
+    def __init__(self, raio: float):
+        if raio <= 0:
+            raise ValueError("O raio deve ser maior que zero.")
+        self._raio = raio
 
-    def calcular_perimetro(self):
-        return 2 * 3.14 * self.raio
+    @property
+    def raio(self):
+        return self._raio
 
-circulo = Circulo(8)
-print("Área:", circulo.calcular_area())
-print("Perímetro:", circulo.calcular_perimetro())
+    @raio.setter
+    def raio(self, valor: float):
+        if valor <= 0:
+            raise ValueError("O raio deve ser maior que zero.")
+        self._raio = valor
 
+    def area(self):
+        return self.PI * (self._raio ** 2)
+
+    def perimetro(self):
+        return 2 * self.PI * self._raio
+
+    def __str__(self):
+        return (
+            f"\n--- CÍRCULO ---\n"
+            f"Raio: {self._raio}\n"
+            f"Área: {self.area():.2f}\n"
+            f"Perímetro: {self.perimetro():.2f}\n"
+        )
+
+
+# Programa principal
+try:
+    raio = float(input("Digite o raio do círculo: "))
+    circulo = Circulo(raio)
+    print(circulo)
+
+    # Atualizando o raio
+    novo_raio = float(input("Digite um novo raio: "))
+    circulo.raio = novo_raio
+    print("Raio atualizado com sucesso!")
+    print(circulo)
+
+except ValueError as erro:
+    print("Erro:", erro)
+
+
+
+    print("GAY2")
